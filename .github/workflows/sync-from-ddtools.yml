@@ -1,0 +1,70 @@
+name: Sync from ddtools
+
+# This repo is `ddtools init` output for modem7 (see ddtools' CLAUDE.md), so ddtools is the
+# source of its scaffold files. Daily: run the latest ddtools init over this checkout and
+# open (or update) one PR with whatever changed. `ddtools init` never touches a file that
+# was edited here (README extras, docs/, a Renovate-bumped requirements.txt), and lists
+# what it left alone. Nothing is merged automatically.
+#
+# Needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull
+# requests" turned on.
+
+on:
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-from-ddtools
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Open a PR when ddtools init has moved on
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.15"
+      - name: Install the latest ddtools
+        run: pip install "ddtools @ git+https://github.com/modem7/ddtools.git@master"
+      - name: Run ddtools init over this checkout
+        run: |
+          set -euo pipefail
+          ddtools init . --owner modem7 --name dnd-campaign-template \
+            --public --template --extends --funding modem7 | tee "$RUNNER_TEMP/init.log"
+      - name: Open or update the sync PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Already matches ddtools init."
+            exit 0
+          fi
+          branch=sync/ddtools-init
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add -A
+          git commit -m "Sync scaffold files from ddtools init"
+          git push --force origin "$branch"
+          {
+            echo "Files changed by running the latest \`ddtools init\` over this repo."
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/init.log"
+            echo '```'
+          } > "$RUNNER_TEMP/body.md"
+          if gh pr view "$branch" --json state --jq .state | grep -qx OPEN; then
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --head "$branch" --base master \
+              --title "Sync scaffold files from ddtools init" --body-file "$RUNNER_TEMP/body.md"
+          fi
