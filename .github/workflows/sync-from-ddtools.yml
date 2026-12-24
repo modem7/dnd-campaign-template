@@ -25,6 +25,8 @@ concurrency:
 jobs:
   sync:
     name: Open a PR when ddtools init has moved on
+    # Repos made from this template get this file too; only the template itself syncs.
+    if: github.repository == 'modem7/dnd-campaign-template'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
