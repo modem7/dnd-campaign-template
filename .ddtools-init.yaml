@@ -4,5 +4,5 @@ public: true
 template: true
 extends: true
 funding: modem7
-version: 0.2.0
+version: 0.5.0
 year: 2026
