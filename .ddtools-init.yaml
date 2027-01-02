@@ -4,5 +4,28 @@ public: true
 template: true
 extends: true
 funding: modem7
-version: 0.5.0
-year: 2026
+version: 0.6.0
+year: 2027
+files:
+  .claude/settings.json: bd0553be6eb48379fdd558daebdd659c67e8aef53700e7b7530357be5e799f2c
+  .editorconfig: 98557f4191409147cc6fd6b5b34c141b2f93bfd9fbbfb406f59dd04cb2c8928d
+  .gitattributes: fea648c0cdf9e24b1504a2ac0871cee61325ba49343f4b1729704deb2d052ab1
+  .github/CODEOWNERS: dfd69dff91a24596077849e2ef31359be35d020c41ba845ca267797c7023a9d6
+  .github/FUNDING.yml: c09aa35a7760ec3853a030b7371703dd1881da8b828ad0123935003dc8ff9b2e
+  .github/ISSUE_TEMPLATE/bug_report.yml: 5f6023524054f3ebee1e4325a32170b970944f47615f4ec3df2fa523f9fa5f5c
+  .github/ISSUE_TEMPLATE/config.yml: 5f045b7955c4f96ced6304611be7146e6e7ebb39729b8b0d02b2431c1f60da40
+  .github/ISSUE_TEMPLATE/feature_request.yml: 35ec17629ba2655837e4a2fca6f2dc7f2bae715304e1061ecd2c6b9f8d750886
+  .github/PULL_REQUEST_TEMPLATE.md: 7f5f4f7c65824103e89bd54ea5e9237febd8ec6935c2a34a252ce5f1f0d2c2db
+  .github/settings.yml: 56fb1dabd44c3c25cda72a6c2f46ecd01cbe6633b0293470fad6292c7696b524
+  .github/workflows/autoassign.yml: 1ee8d3d02f735b45660818d874d1f74f72b204263142aaac5d0149fc8e150de1
+  .github/workflows/ci.yml: 7fa4c2c2a42422c772354dae3669b42d8715a197222556a4f0b7add4bb660137
+  .github/workflows/dndbeyond-watch.yml: b23a7692aa75b3103b01695d7300c393115fce79666020778a00832de6fa3e99
+  .github/workflows/docs-lint.yml: cf297b80cea1c6fb56199f9eac32b1e0a3ce19865f6a5a7f200d61c635e88625
+  .gitignore: 2f5d727815522e02b3aaf26d76066996f872c29ef9bd398bd244ac524d5f4004
+  .wakatime-project: 5dfc6a54f84b85e27c662e1eeba601111a14560dddc2c54b738dd1f276ced67f
+  CLAUDE.md: 97fcf14b8243856d46a44e0e6cd7020b91902a3807255169b766e5eb1f84b402
+  CONTRIBUTING.md: 5befe91a302c3e065025615736ef57ca7fa35c048dffa703fa706321ef70775a
+  LICENSE: c6042f34f7f26795c478c3f01e1ed67323fc9ee569e531158977c6cc9de3339d
+  archive/.gitkeep: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  renovate.json: 052d4e6ddc253980f082c1f0509a406f4c1349cf2f0b384faa77647fb1bbaf75
+  requirements.txt: a6585cd8a5c188be20bd4ed7d6749c8af1f09ad847c20750f4d6faddec2e9227
